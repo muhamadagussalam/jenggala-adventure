@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-forest-50: #f1f7f2;
+  --color-forest-100: #e2efe5;
+  --color-forest-200: #c3dcc9;
+  --color-forest-300: #96c2a3;
+  --color-forest-400: #6ba57d;
+  --color-forest-500: #4f8a63;
+  --color-forest-600: #3c7350;
+  --color-forest-700: #2e5c40;
+  --color-forest-800: #234a33;
+  --color-forest-900: #1b3a28;
+  --color-forest-950: #0f2117;
+
+  --color-cream-50: #fcfbf6;
+  --color-cream-100: #f6f3e8;
+  --color-cream-200: #ede8d6;
+  --color-cream-300: #e0d8be;
+  --color-cream-400: #cfc4a3;
+
+  --color-gold-300: #eccc8f;
+  --color-gold-400: #e2b968;
+  --color-gold-500: #d3a24a;
+  --color-gold-600: #b8862f;
+
+  --color-ink-900: #1c2820;
+  --color-ink-800: #25332a;
+  --color-ink-700: #39473d;
+  --color-ink-600: #4e5d52;
+  --color-ink-500: #6b7a6f;
+  --color-ink-400: #8b998f;
+  --color-ink-300: #aab5ac;
+
+  --shadow-card: 0 1px 2px rgba(28, 40, 32, 0.04), 0 12px 32px -22px rgba(28, 40, 32, 0.35);
+  --shadow-float: 0 24px 60px -24px rgba(28, 40, 32, 0.4);
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-slide-up: slide-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-scale-in: scale-in 0.2s ease-out both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-cream-200);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream-100);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--color-forest-200);
+    color: var(--color-forest-950);
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c8d3ca;
+  border-radius: 99px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aebdb1;
+  background-clip: content-box;
+  border: 2px solid transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Sembunyikan UI selain invoice saat mencetak */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
