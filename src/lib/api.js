@@ -1,6 +1,8 @@
 import { mockApi } from './mockApi'
 
-export const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true'
+// Mode demo hanya boleh aktif saat dev lokal. Build produksi selalu memakai API asli,
+// supaya .env.local yang tidak sengaja terikut tidak membuat situs online memakai localStorage.
+export const USE_MOCK = import.meta.env.DEV && import.meta.env.VITE_USE_MOCK === 'true'
 
 const TOKEN_KEY = 'jenggala_token'
 const USER_KEY = 'jenggala_user'

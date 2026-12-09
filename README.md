@@ -4,6 +4,18 @@ Aplikasi web internal untuk mengelola persewaan alat camping **Jenggala Adventur
 
 Pelanggan **tidak** memesan lewat aplikasi ini — aplikasi dipakai oleh **Pemilik, Admin, dan Staf** untuk mencatat penyewaan, memantau stok, menagih pembayaran, dan membuat laporan. Komunikasi ke pelanggan tetap melalui WhatsApp.
 
+## 🔗 Situs demo (sudah online)
+
+**https://jenggala-adventure.netlify.app**
+
+| Peran | Username | Password |
+|---|---|---|
+| Pemilik | `pemilik` | `jenggala123` |
+| Admin | `admin` | `admin123` |
+| Staf | `staf` | `staf123` |
+
+Data yang tampil di situs demo dibaca dan ditulis langsung dari **Google Sheets** (bukan data contoh di browser).
+
 ---
 
 ## 1. Ringkasan
@@ -219,6 +231,24 @@ Pastikan `node_modules`, `dist`, dan `.env.local` **tidak** ikut ter-commit (sud
 3. Situs aktif di **https://jenggala-adventure.netlify.app**.
 
 Jika nama itu sudah dipakai akun lain, tambahkan variasi, misal `jenggala-adventure-ptsd` atau `jenggala-adventure-app`.
+
+### Alternatif — deploy lewat Netlify CLI (dipakai untuk situs demo ini)
+
+Cara ini tidak butuh repo GitHub; kode langsung diunggah dari laptop.
+
+```powershell
+npm install -g netlify-cli   # sekali saja
+netlify login                # buka browser, klik Authorize
+netlify sites:create --name jenggala-adventure
+netlify env:set SHEET_API_URL "https://script.google.com/macros/s/xxxx/exec"
+netlify env:set SHEET_API_SECRET "secret-dari-setup"
+netlify env:set SESSION_SECRET "string-acak-panjang"
+netlify deploy --build --prod
+```
+
+Kalau kode diubah, cukup jalankan `netlify deploy --build --prod` lagi.
+
+> Catatan: situs baru Netlify bisa berstatus **Production visibility: Private** sehingga pengunjung diminta login Netlify. Ubah di **Project configuration → General → Visitor access → Edit visibility → Public**.
 
 ### Langkah 6 — Uji produksi
 
