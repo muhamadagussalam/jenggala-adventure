@@ -16,6 +16,24 @@ Pelanggan **tidak** memesan lewat aplikasi ini — aplikasi dipakai oleh **Pemil
 
 Data yang tampil di situs demo dibaca dan ditulis langsung dari **Google Sheets** (bukan data contoh di browser).
 
+## 📦 Repositori GitHub & auto-deploy Netlify
+
+[![Netlify Status](https://api.netlify.com/api/v1/badges/63ac3de3-107a-48d1-8fb9-156daa8f9171/deploy-status)](https://app.netlify.com/projects/jenggala-adventure/deploys)
+
+- **GitHub (publik):** https://github.com/muhamadagussalam/jenggala-adventure
+- **Situs live:** https://jenggala-adventure.netlify.app
+
+Repositori ini tersambung ke proyek Netlify `jenggala-adventure`, jadi **setiap `git push` ke branch `main` otomatis memicu build + deploy baru** (build command `npm run build`, publish `dist`, functions `netlify/functions` — sesuai `netlify.toml`).
+
+Alur kerja:
+
+```bash
+git add .
+git commit -m "pesan perubahan"
+git push
+# Netlify otomatis build (±1 menit) lalu situs live diperbarui
+```
+
 ---
 
 ## 1. Ringkasan
